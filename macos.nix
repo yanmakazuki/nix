@@ -84,7 +84,15 @@
       };
       "com.apple.controlcenter".AutoHideMenuBarOption = 3;
       "com.apple.dock".enterMissionControlByTopWindowDrag = false;
-      "com.apple.HIToolbox".AppleCapsLockPressAndHoldToggleOff = true;
+      "com.apple.HIToolbox" = {
+        AppleCapsLockPressAndHoldToggleOff = true;
+        AppleDictationAutoEnable = 1;
+      };
+      "com.apple.assistant.support"."Dictation Enabled" = true;
+      "com.apple.speech.recognition.AppleSpeechRecognition.prefs" = {
+        DictationIMIntroMessagePresented = true;
+        VisibleNetworkSRLocaleIdentifiers.ja_JP = 1;
+      };
     };
   };
 }
