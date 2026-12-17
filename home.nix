@@ -1,5 +1,17 @@
-{ pkgs, ... }:
+{ pkgs, androidSdk, ... }:
 let
+  rustToolchain = pkgs.rust-bin.stable.latest.default.override {
+    extensions = [
+      "rust-src"
+      "rust-analyzer"
+    ];
+    targets = [
+      "aarch64-linux-android"
+      "armv7-linux-androideabi"
+      "x86_64-linux-android"
+      "i686-linux-android"
+    ];
+  };
   yaziChooserFile = "/tmp/helix-yazi-$PPID";
   yaziPickerScript = pkgs.writeShellScript "helix-yazi-picker" ''
     trap 'printf "\033[?1049h\033[?2004h" > /dev/tty' EXIT
@@ -19,11 +31,12 @@ in
 
   home.packages = with pkgs; [
     nodejs
-    rustc
-    cargo
-    rustfmt
-    clippy
-    rust-analyzer
+    rustToolchain
+    cargo-ndk
+    cargo-apk
+    androidSdk
+    jdk21
+    gradle
     pyright
     git
     gh
