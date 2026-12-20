@@ -16,7 +16,7 @@ in
   nixpkgs.config = {
     android_sdk.accept_license = true;
     allowUnfreePredicate = pkg:
-      builtins.elem (lib.getName pkg) [ "google-chrome" ]
+      builtins.elem (lib.getName pkg) [ "google-chrome" "vscode" ]
       || builtins.elem lib.teams.android (pkg.meta.teams or [ ]);
   };
 
@@ -27,8 +27,8 @@ in
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   environment.variables = {
-    EDITOR = "hx";
-    VISUAL = "hx";
+    EDITOR = "code --wait";
+    VISUAL = "code --wait";
     ANDROID_HOME = androidHome;
     ANDROID_NDK_ROOT = "${androidHome}/ndk/${androidComposition.ndk-bundle.version}";
     NDK_HOME = "${androidHome}/ndk/${androidComposition.ndk-bundle.version}";
@@ -38,6 +38,7 @@ in
   environment.systemPackages = with pkgs; [
     ghostty-bin
     google-chrome
+    vscode
   ];
 
   users.users.${primaryUser}.home = "/Users/${primaryUser}";
