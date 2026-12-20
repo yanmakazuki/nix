@@ -1,4 +1,4 @@
-{ pkgs, androidSdk, ... }:
+{ pkgs, ... }:
 let
   rustToolchain = pkgs.rust-bin.stable.latest.default.override {
     extensions = [
@@ -21,7 +21,6 @@ in
     rustToolchain
     cargo-ndk
     cargo-apk
-    androidSdk
     jdk21
     gradle
     pyright

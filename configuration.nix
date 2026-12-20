@@ -8,6 +8,7 @@ let
   };
   androidSdk = androidComposition.androidsdk;
   androidHome = "${androidSdk}/libexec/android-sdk";
+  androidNdkHome = "${androidHome}/ndk/${androidComposition.ndk-bundle.version}";
 in
 {
   imports = [ ./macos.nix ];
@@ -30,8 +31,8 @@ in
     EDITOR = "code --wait";
     VISUAL = "code --wait";
     ANDROID_HOME = androidHome;
-    ANDROID_NDK_ROOT = "${androidHome}/ndk/${androidComposition.ndk-bundle.version}";
-    NDK_HOME = "${androidHome}/ndk/${androidComposition.ndk-bundle.version}";
+    ANDROID_NDK_ROOT = androidNdkHome;
+    NDK_HOME = androidNdkHome;
     JAVA_HOME = "${pkgs.jdk21.home}";
   };
 
@@ -39,6 +40,7 @@ in
     ghostty-bin
     google-chrome
     vscode
+    androidSdk
   ];
 
   users.users.${primaryUser}.home = "/Users/${primaryUser}";
@@ -46,7 +48,6 @@ in
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "before-home-manager";
-    extraSpecialArgs = { inherit androidSdk; };
-    users.${primaryUser} = import ./home.nix;
+    users.${primaryUser} = ./home.nix;
   };
 }
