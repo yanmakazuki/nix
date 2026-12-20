@@ -29,7 +29,6 @@ in
     gh
     lazygit
     opencode
-    yazi
   ];
 
   xdg.configFile."ghostty/config".text = ''
