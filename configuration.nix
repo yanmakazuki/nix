@@ -17,7 +17,7 @@ in
   nixpkgs.config = {
     android_sdk.accept_license = true;
     allowUnfreePredicate = pkg:
-      builtins.elem (lib.getName pkg) [ "google-chrome" "vscode" ]
+      builtins.elem (lib.getName pkg) [ "google-chrome" "obsidian" "vscode" ]
       || builtins.elem lib.teams.android (pkg.meta.teams or [ ]);
   };
 
@@ -39,6 +39,7 @@ in
   environment.systemPackages = with pkgs; [
     ghostty-bin
     google-chrome
+    obsidian
     vscode
     androidSdk
   ];
